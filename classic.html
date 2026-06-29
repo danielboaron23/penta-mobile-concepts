@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=390, viewport-fit=cover" id="vp" />
+  <script>(function(){try{var w=(window.screen&&screen.width)||window.innerWidth||390;if(window.self===window.top&&w<=900){document.getElementById('vp').setAttribute('content','width=390, initial-scale='+(w/390).toFixed(4)+', viewport-fit=cover, user-scalable=no');}}catch(e){}})();</script>
+  <title>Tommy Frank — Mobile Profile · Penta</title>
+
+  <link rel="preload" href="https://npm-assets.fiverrcdn.com/assets/uploads/macan-bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="https://npm-assets.fiverrcdn.com/assets/uploads/macan-regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="design-system/tokens.css" />
+  <link rel="stylesheet" href="design-system/styles.css" />
+
+  <style>
+    :root{
+      --ink:#222325; --body:#404145; --muted:#62646a; --storm:#74767e; --faint:#95979d;
+      --line:#e4e5e7; --divide:#efeff0; --paper:#fff; --wash:#f7f7f8; --wash2:#fafafa;
+      --ai1:#7b61ff; --ai2:#3b6fff; --aiink:#3a2f80;
+      --ease-penta:cubic-bezier(.24,.48,0,.98);
+      --ease-out:cubic-bezier(.16,1,.3,1);
+    }
+    *{box-sizing:border-box;}
+    html,body{margin:0;height:100%;}
+    body{font-family:'Macan','Helvetica Neue',Helvetica,Arial,sans-serif;color:var(--body);
+      background:radial-gradient(80% 50% at 50% 0%, #f3f0ff 0%, rgba(243,240,255,0) 60%), #eef0f3;
+      -webkit-font-smoothing:antialiased;display:flex;flex-direction:column;align-items:center;
+      min-height:100%;padding:34px 16px;gap:16px;}
+
+    .page-cap{max-width:430px;text-align:center;color:var(--muted);font-size:13px;}
+    .page-cap b{color:var(--ink);}
+
+    /* device frame */
+    .device{width:390px;max-width:100%;height:824px;background:#000;border-radius:46px;
+      padding:10px;box-shadow:0 30px 80px rgba(20,20,40,.28),0 4px 12px rgba(0,0,0,.2);position:relative;flex-shrink:0;}
+    .screen{position:relative;width:100%;height:100%;background:var(--paper);border-radius:38px;overflow:hidden;display:flex;flex-direction:column;}
+    .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:140px;height:26px;background:#000;border-radius:0 0 16px 16px;z-index:40;}
+    .statusbar{height:44px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 22px 6px;font-size:13px;font-weight:600;color:var(--ink);flex-shrink:0;}
+
+    /* app bar */
+    .appbar{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;
+      border-bottom:1px solid var(--divide);flex-shrink:0;background:#fff;z-index:30;}
+    .iconbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;
+      transition:background .25s var(--ease-penta),border-color .25s var(--ease-penta);}
+    .iconbtn svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.8;}
+    .iconbtn.on{background:var(--ink);border-color:var(--ink);} .iconbtn.on svg{stroke:#fff;}
+    .brand{font-weight:700;color:var(--ink);font-size:17px;letter-spacing:-.01em;}
+    .brand .dot{color:#1dbf73;}
+
+    /* scroll body */
+    .scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;}
+    .scroll::-webkit-scrollbar{display:none;}
+    .sec{padding:18px 16px;border-bottom:8px solid var(--wash);}
+    .sec:last-of-type{border-bottom:none;}
+    .sec h2{font-size:17px;font-weight:700;color:var(--ink);margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;}
+    .sec h2 a{font-size:13px;color:var(--muted);font-weight:600;text-decoration:none;}
+    .sec h2 a:after{display:none;content:none;}
+
+    /* ===== HERO with cover banner ===== */
+    .cover{height:104px;position:relative;overflow:hidden;background:#15151a;}
+    .cover img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);filter:blur(1px) brightness(.6) grayscale(.15);}
+    .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,.2),rgba(10,10,12,.72));}
+    .cover-tag{position:absolute;left:16px;bottom:11px;color:#fff;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.9;}
+
+    .hero{padding:0 16px 16px;}
+    .hero-top{display:flex;gap:14px;align-items:flex-end;margin-top:-34px;}
+    .ava-wrap{position:relative;flex-shrink:0;}
+    .ava{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.16);}
+    .ava-on{position:absolute;right:4px;bottom:5px;width:15px;height:15px;border-radius:50%;background:#1dbf73;border:2.5px solid #fff;}
+    .hero-id{min-width:0;padding-bottom:3px;}
+    .hname{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+    .hname b{font-size:20px;color:var(--ink);font-weight:700;letter-spacing:-.01em;}
+    .badge-pro{display:inline-flex;align-items:center;gap:3px;background:#d2d3ff;color:#282773;font-size:11px;font-weight:700;
+      padding:2px 7px;border-radius:5px;letter-spacing:.01em;flex-shrink:0;}
+    .handle{font-size:13px;color:var(--storm);margin-top:1px;}
+    .htitle{font-size:14px;color:var(--body);margin-top:9px;}
+    .hmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px;font-size:13px;color:var(--muted);}
+    .hmeta .star{color:var(--ink);font-weight:700;}
+    .hmeta .sep{width:3px;height:3px;border-radius:50%;background:#c5c6c9;display:inline-block;}
+    .lvl{display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-weight:600;}
+    .lvl i{width:7px;height:7px;background:var(--ink);transform:rotate(45deg);display:inline-block;}
+    .lvl i.e{background:transparent;border:1.5px solid #c5c6c9;}
+    .hmeta .on{display:inline-flex;align-items:center;gap:5px;color:#1a8f5a;font-weight:600;}
+    .hmeta .on i{width:7px;height:7px;border-radius:50%;background:#1dbf73;display:inline-block;}
+
+    .headline{margin-top:14px;background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.45;}
+    .headline b{font-weight:700;}
+
+    /* trust stat cards */
+    .stats{display:flex;gap:9px;overflow-x:auto;padding:2px 0;margin-top:14px;}
+    .stats::-webkit-scrollbar{display:none;}
+    .statc{flex:1 0 auto;min-width:92px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;}
+    .statc b{display:block;font-size:18px;color:var(--ink);font-weight:700;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;}
+    .statc span{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.25;}
+
+    /* ===== AI fit summary (parity with desktop) ===== */
+    .ai{border-radius:14px;padding:1.5px;background:linear-gradient(120deg,var(--ai1),var(--ai2));margin-top:16px;}
+    .ai-in{background:#fff;border-radius:12.5px;padding:15px;}
+    .ai-h{display:flex;align-items:center;gap:9px;}
+    .ai-spark{width:24px;height:24px;border-radius:7px;background:linear-gradient(120deg,var(--ai1),var(--ai2));display:grid;place-items:center;color:#fff;font-size:13px;flex-shrink:0;box-shadow:0 3px 10px rgba(99,80,220,.32);}
+    .ai-h h3{font-size:15px;font-weight:700;color:var(--ink);margin:0;}
+    .ai-tag{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ai1);margin-left:auto;border:1px solid #ddd6ff;border-radius:999px;padding:2px 8px;}
+    .ai-sub{font-size:13px;color:var(--muted);margin:9px 0 12px;line-height:1.45;}
+    .ai-prompt{display:flex;gap:8px;align-items:center;background:#f7f6ff;border:1px solid #e6e1ff;border-radius:11px;padding:5px 5px 5px 13px;}
+    .ai-prompt input{flex:1;min-width:0;border:none;background:transparent;outline:none;font:inherit;font-size:13.5px;color:var(--ink);}
+    .ai-prompt input::placeholder{color:#9890c4;}
+    .ai-go{border:none;background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:13px;border-radius:8px;padding:9px 13px;cursor:pointer;white-space:nowrap;
+      transition:background .25s var(--ease-penta),transform .12s;}
+    .ai-go:active{transform:scale(.96);}
+    .ai-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px;}
+    .ai-chip{font-size:12.5px;border:1px solid #ddd6ff;background:#f6f4ff;color:var(--aiink);border-radius:999px;padding:7px 12px;cursor:pointer;font-family:inherit;
+      transition:background .25s var(--ease-penta),transform .12s;}
+    .ai-chip:active{transform:scale(.95);}
+
+    .ai-out{margin-top:13px;border-top:1px dashed #e4e0fb;padding-top:13px;display:none;}
+    .ai-out.show{display:block;}
+    .ai-think{display:flex;flex-direction:column;gap:8px;}
+    .ai-think .tlabel{font-size:12.5px;color:var(--ai1);font-weight:600;display:flex;align-items:center;gap:7px;margin-bottom:2px;}
+    .ai-think .pulse{width:7px;height:7px;border-radius:50%;background:var(--ai1);animation:pulse 1s var(--ease-penta) infinite;}
+    @keyframes pulse{0%,100%{opacity:.35;transform:scale(.8);}50%{opacity:1;transform:scale(1.15);}}
+    .ai-think .ln{height:10px;border-radius:5px;background:linear-gradient(90deg,#efeafe 25%,#e3dbfb 37%,#efeafe 63%);background-size:400% 100%;animation:shim 1.2s linear infinite;}
+    .ai-think .ln.w90{width:90%;}.ai-think .ln.w70{width:70%;}.ai-think .ln.w50{width:50%;}
+    @keyframes shim{0%{background-position:100% 0;}100%{background-position:-100% 0;}}
+    .ai-res{animation:rise .45s var(--ease-out);}
+    @keyframes rise{from{opacity:0;transform:translateY(7px);}to{opacity:1;transform:none;}}
+    .ai-res .verdict{font-size:13.5px;line-height:1.5;color:var(--body);margin:0 0 11px;}
+    .ai-res .verdict b{color:var(--ink);}
+    .ai-why{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px;}
+    .ai-why .w{font-size:11.5px;background:#f6f4ff;border:1px solid #e6e1ff;color:var(--aiink);border-radius:999px;padding:5px 10px;display:inline-flex;align-items:center;gap:5px;}
+    .ai-why .w svg{width:12px;height:12px;stroke:var(--ai1);fill:none;stroke-width:2.2;}
+    .ai-rec{display:flex;align-items:center;gap:11px;background:var(--ink);color:#fff;border-radius:11px;padding:12px 14px;}
+    .ai-rec .rl{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#bcbdc6;}
+    .ai-rec .rp{font-size:15px;font-weight:700;color:#fff;margin-top:2px;}
+    .ai-rec a{margin-left:auto;background:#fff;color:var(--ink);font-weight:700;font-size:12.5px;border-radius:8px;padding:8px 13px;text-decoration:none;white-space:nowrap;}
+    .ai-src{font-size:11px;color:var(--faint);margin-top:9px;}
+    .ai-src b{color:var(--ai1);}
+
+    /* sticky tabs */
+    .tabs{position:sticky;top:0;z-index:25;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:0 8px;overflow-x:auto;}
+    .tabs::-webkit-scrollbar{display:none;}
+    .tab{flex:0 0 auto;padding:13px 12px;font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;position:relative;white-space:nowrap;cursor:pointer;background:none;border:none;font-family:inherit;}
+    .tab.on{color:var(--ink);}
+    .tab.on::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2.5px;background:var(--ink);border-radius:2px;}
+
+    /* filter chips */
+    .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;}
+    .chips::-webkit-scrollbar{display:none;}
+    .chip{flex:0 0 auto;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:7px 14px;cursor:pointer;font-family:inherit;
+      transition:all .28s var(--ease-out);}
+    .chip.on{background:var(--ink);border-color:var(--ink);color:#fff;}
+
+    /* featured work scroller (tap to open) */
+    .work{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin:0 -16px;padding-left:16px;padding-right:16px;}
+    .work::-webkit-scrollbar{display:none;}
+    .work .tile{flex:0 0 auto;width:200px;height:250px;border-radius:14px;overflow:hidden;position:relative;background:#f3f3f4;border:1px solid var(--line);cursor:pointer;padding:0;font-family:inherit;}
+    .work .tile img{width:100%;height:100%;object-fit:cover;display:block;}
+    .work .tile .ttag{position:absolute;top:9px;left:9px;font-size:10.5px;font-weight:600;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);padding:3px 8px;border-radius:999px;}
+    .work .tile .cap{position:absolute;left:0;right:0;bottom:0;padding:20px 12px 10px;color:#fff;font-size:12.5px;font-weight:600;text-align:left;
+      background:linear-gradient(transparent,rgba(0,0,0,.66));}
+    .work-empty{display:none;color:var(--muted);font-size:13px;padding:10px 0;}
+    .work-empty.show{display:block;}
+
+    /* about */
+    .bio{font-size:14px;line-height:1.6;color:var(--body);margin:0 0 12px;}
+    .skills{display:flex;gap:8px;flex-wrap:wrap;}
+    .skill{font-size:12.5px;background:#f5f5f5;border:1px solid var(--divide);color:var(--body);padding:6px 12px;border-radius:8px;}
+    .facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:16px;border-top:1px solid var(--divide);padding-top:16px;}
+    .fact span{display:block;font-size:12.5px;color:var(--storm);}
+    .fact b{display:block;font-size:13.5px;color:var(--ink);font-weight:700;margin-top:2px;}
+
+    /* design-system adds a global `a:after` underline pseudo — inside a flex <a>
+       (.gig, .relcard) it becomes a phantom flex item that collapses the layout.
+       Neutralize it for every link on the screen. */
+    .screen a:after{display:none;content:none;}
+
+    /* services — compact gig cards */
+    .svc{display:flex;flex-direction:column;gap:10px;}
+    .gig{display:flex;gap:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;}
+    .gig img{width:84px;height:84px;object-fit:cover;flex-shrink:0;background:#f3f3f4;}
+    .gig .gi{padding:10px 12px 10px 0;flex:1;min-width:0;display:flex;flex-direction:column;}
+    .gig .gt{font-size:13px;color:var(--ink);font-weight:600;line-height:1.32;
+      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .gig .gm{font-size:11.5px;color:var(--muted);margin:5px 0 0;display:flex;align-items:center;gap:5px;}
+    .gig .gm .star{color:var(--ink);font-weight:700;}
+    .gig .gp{margin-top:auto;font-size:10.5px;color:var(--storm);text-transform:uppercase;letter-spacing:.03em;}
+    .gig .gp b{font-size:13.5px;color:var(--ink);text-transform:none;letter-spacing:0;margin-left:3px;}
+
+    /* reviews */
+    .rev-top{display:flex;gap:16px;align-items:center;margin-bottom:14px;}
+    .rev-score{text-align:center;flex-shrink:0;}
+    .rev-score b{font-size:34px;color:var(--ink);font-weight:700;line-height:1;letter-spacing:-.02em;}
+    .rev-score span{display:block;font-size:12px;color:var(--muted);margin-top:4px;}
+    .bars{flex:1;display:flex;flex-direction:column;gap:5px;}
+    .barrow{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);}
+    .barrow .t{width:30px;}
+    .track{flex:1;height:6px;border-radius:3px;background:var(--divide);overflow:hidden;}
+    .track i{display:block;height:100%;background:var(--ink);border-radius:3px;}
+    /* sub-scores */
+    .subscores{display:flex;flex-direction:column;gap:9px;border-top:1px solid var(--divide);border-bottom:1px solid var(--divide);padding:13px 0;margin-bottom:14px;}
+    .subrow{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);}
+    .subrow b{display:inline-flex;align-items:center;gap:5px;color:var(--ink);font-weight:700;font-size:13.5px;}
+    .subrow b svg{width:12px;height:12px;}
+    .digest{border:1px solid #e6e1ff;background:#f8f6ff;border-radius:12px;padding:12px 13px;margin-bottom:16px;}
+    .digest .dh{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--aiink);margin-bottom:9px;}
+    .digest .dh .ai-spark{width:20px;height:20px;font-size:12px;}
+    .digest .dtext{font-size:12.5px;line-height:1.5;color:var(--body);margin:0 0 10px;}
+    .digest .dtext b{color:var(--ink);}
+    .dchips{display:flex;gap:7px;flex-wrap:wrap;}
+    .dchip{font-size:12px;background:#fff;border:1px solid #e6e1ff;color:var(--aiink);border-radius:999px;padding:5px 10px;}
+    .dchip b{font-weight:700;}
+    .review{border-top:1px solid var(--divide);padding-top:14px;margin-top:14px;}
+    .review:first-of-type{border-top:none;padding-top:0;margin-top:0;}
+    .rhead{display:flex;align-items:center;gap:9px;}
+    .rhead .ra{width:32px;height:32px;border-radius:50%;background:#dfe1e6;color:#62646a;display:grid;place-items:center;font-size:13px;font-weight:700;}
+    .rhead .rn{font-size:13.5px;font-weight:700;color:var(--ink);}
+    .rhead .rc{font-size:11.5px;color:var(--muted);}
+    .rhead .rd{font-size:11.5px;color:var(--faint);margin-left:auto;}
+    .rstars{font-size:12px;color:var(--ink);margin:9px 0 5px;letter-spacing:1px;}
+    .rtext{font-size:13px;line-height:1.55;color:var(--body);}
+    .rmeta{display:flex;align-items:center;gap:10px;margin-top:9px;font-size:11.5px;color:var(--muted);}
+    .rmeta .price{background:#f5f5f5;border-radius:6px;padding:3px 8px;font-variant-numeric:tabular-nums;}
+
+    /* related sellers */
+    .rel{display:flex;gap:11px;overflow-x:auto;padding-bottom:6px;margin:0 -16px;padding-left:16px;padding-right:16px;}
+    .rel::-webkit-scrollbar{display:none;}
+    .relcard{flex:0 0 auto;width:148px;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;background:#fff;cursor:pointer;}
+    .relcard img{width:54px;height:54px;border-radius:50%;object-fit:cover;margin:0 auto 9px;}
+    .relcard .rn{font-size:13.5px;font-weight:700;color:var(--ink);}
+    .relcard .rt{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.3;}
+    .relcard .rr{font-size:12px;color:var(--ink);font-weight:600;margin-top:8px;}
+    .relcard .rr .m{color:var(--muted);font-weight:400;}
+    .relcard .rp{font-size:11px;color:var(--storm);margin-top:6px;text-transform:uppercase;letter-spacing:.03em;}
+    .relcard .rp b{font-size:13px;color:var(--ink);text-transform:none;letter-spacing:0;}
+
+    /* sticky contact */
+    .cta{flex-shrink:0;border-top:1px solid var(--line);background:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+      display:flex;align-items:center;gap:12px;z-index:35;}
+    .cta .who{display:flex;align-items:center;gap:9px;flex:1;min-width:0;}
+    .cta .who img{width:38px;height:38px;border-radius:50%;object-fit:cover;}
+    .cta .who .l1{font-size:13px;font-weight:700;color:var(--ink);}
+    .cta .who .l2{font-size:11.5px;color:#1a8f5a;display:flex;align-items:center;gap:5px;}
+    .cta .who .l2 i{width:7px;height:7px;border-radius:50%;background:#1dbf73;display:inline-block;}
+    .cta .go{background:var(--ink);color:#fff;border:none;border-radius:10px;padding:13px 20px;font-size:14px;font-weight:700;cursor:pointer;
+      font-family:inherit;transition:background .25s var(--ease-penta);white-space:nowrap;}
+
+    /* lightbox (featured work) */
+    .lb{position:absolute;inset:0;z-index:60;background:rgba(8,8,12,.92);display:none;flex-direction:column;}
+    .lb.show{display:flex;animation:lbf .3s var(--ease-out);}
+    @keyframes lbf{from{opacity:0}to{opacity:1}}
+    .lb-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;color:#fff;flex-shrink:0;}
+    .lb-bar .cnt{font-size:13px;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums;}
+    .lb-bar .x{width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:16px;cursor:pointer;}
+    .lb-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:0 16px;position:relative;}
+    .lb-stage img{max-width:100%;max-height:100%;border-radius:12px;object-fit:contain;}
+    .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center;}
+    .lb-nav.prev{left:8px;} .lb-nav.next{right:8px;}
+    .lb-cap{padding:14px 18px 22px;color:#fff;flex-shrink:0;}
+    .lb-cap b{display:block;font-size:15px;font-weight:700;}
+    .lb-cap span{display:block;font-size:12.5px;color:rgba(255,255,255,.72);margin-top:3px;}
+
+    @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;animation:none!important;}}
+    @media(max-width:430px){
+      body{padding:0;}
+      .device{width:100%;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;}
+      .screen{border-radius:0;}
+      .notch{display:none;}
+      .page-cap{display:none;}
+    }
+  </style>
+</head>
+<body>
+  <div class="page-cap">Mobile · <b>Seller Profile — Tommy Frank</b> · full parity with the desktop build</div>
+
+  <div class="device">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="statusbar"><span>9:41</span><span>5G&nbsp;&nbsp;100%</span></div>
+
+      <div class="appbar">
+        <div class="iconbtn" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="brand">fiverr<span class="dot">.</span></div>
+        <div style="display:flex;gap:8px;">
+          <div class="iconbtn" id="saveBtn" aria-label="Save" role="button"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="iconbtn" aria-label="Share"><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+      </div>
+
+      <div class="scroll" id="scroll">
+
+        <!-- HERO -->
+        <div id="top">
+          <div class="cover">
+            <img src="design-system/assets/Gigs/image4.png" alt="" aria-hidden="true" />
+            <span class="cover-tag">Cyberpunk · Sci-fi · Concept art</span>
+          </div>
+          <div class="hero">
+            <div class="hero-top">
+              <div class="ava-wrap">
+                <img class="ava" src="design-system/assets/up@2x.png" alt="Tommy Frank" />
+                <span class="ava-on" title="Online"></span>
+              </div>
+              <div class="hero-id">
+                <div class="hname"><b>Tommy Frank</b><span class="badge-pro">✦ Verified Pro</span></div>
+                <div class="handle">@itommyfrank</div>
+              </div>
+            </div>
+            <div class="htitle">Cyberpunk &amp; Sci-fi Illustrator</div>
+            <div class="hmeta">
+              <span><span class="star">★ 4.9</span> (612)</span>
+              <span class="sep"></span>
+              <span class="lvl">Level 2 <i></i><i></i><i class="e"></i></span>
+              <span class="sep"></span>
+              <span>France · EN/FR</span>
+              <span class="sep"></span>
+              <span class="on"><i></i>Online · ~1h</span>
+            </div>
+
+            <div class="headline">Trusted by clients in <b>40+ countries</b> over <b>8+ years</b> — <b>612</b> five-star projects across film, games &amp; editorial.</div>
+
+            <div class="stats">
+              <div class="statc"><b>4.9★</b><span>612 reviews</span></div>
+              <div class="statc"><b>1 hr</b><span>avg response</span></div>
+              <div class="statc"><b>99%</b><span>on-time</span></div>
+              <div class="statc"><b>~3 hr</b><span>last delivery</span></div>
+              <div class="statc"><b>40+</b><span>countries</span></div>
+              <div class="statc"><b>12</b><span>in queue</span></div>
+            </div>
+
+            <!-- AI FIT SUMMARY -->
+            <div class="ai">
+              <div class="ai-in">
+                <div class="ai-h"><span class="ai-spark" aria-hidden="true">✦</span><h3>Is Tommy right for your project?</h3><span class="ai-tag">AI</span></div>
+                <p class="ai-sub">Describe what you need. I'll check his portfolio, reviews &amp; skills for fit — and suggest the package that matches.</p>
+                <div class="ai-prompt">
+                  <input id="aiInput" type="text" placeholder="e.g. a dark sci-fi book cover…" aria-label="Describe your project" />
+                  <button class="ai-go" id="aiGo" type="button">Check fit</button>
+                </div>
+                <div class="ai-chips" id="aiChips">
+                  <button class="ai-chip" type="button" data-k="bookcover">Dark sci-fi book cover</button>
+                  <button class="ai-chip" type="button" data-k="game">Game key art</button>
+                  <button class="ai-chip" type="button" data-k="album">Album artwork</button>
+                  <button class="ai-chip" type="button" data-k="character">Character design</button>
+                </div>
+                <div class="ai-out" id="aiOut" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs" id="tabs">
+          <button class="tab on" data-go="work">Work</button>
+          <button class="tab" data-go="about">About</button>
+          <button class="tab" data-go="services">Services</button>
+          <button class="tab" data-go="reviews">Reviews</button>
+        </div>
+
+        <!-- FEATURED WORK -->
+        <div class="sec" id="work">
+          <h2>Featured work <a href="#">See all 48</a></h2>
+          <div class="chips" id="gchips">
+            <button class="chip on" data-f="all">All</button>
+            <button class="chip" data-f="cyberpunk">Cyberpunk</button>
+            <button class="chip" data-f="covers">Book covers</button>
+            <button class="chip" data-f="game">Game art</button>
+            <button class="chip" data-f="editorial">Editorial</button>
+          </div>
+          <div class="work" id="gallery">
+            <button class="tile" data-f="cyberpunk" data-i="0"><span class="ttag">Cyberpunk</span><img src="design-system/assets/Gigs/image4.png" alt="Neon District"><span class="cap">Neon District — key visual</span></button>
+            <button class="tile" data-f="covers" data-i="1"><span class="ttag">Book cover</span><img src="design-system/assets/Gigs/image1.png" alt="Void Runner"><span class="cap">Void Runner — book cover</span></button>
+            <button class="tile" data-f="game" data-i="2"><span class="ttag">Game art</span><img src="design-system/assets/Gigs/image3.png" alt="Ronin 2099"><span class="cap">Ronin 2099 — game key art</span></button>
+            <button class="tile" data-f="cyberpunk" data-i="3"><span class="ttag">Cyberpunk</span><img src="design-system/assets/Gigs/image.png" alt="Synth City"><span class="cap">Synth City — concept</span></button>
+            <button class="tile" data-f="editorial" data-i="4"><span class="ttag">Editorial</span><img src="design-system/assets/Gigs/image5.png" alt="Last Signal"><span class="cap">Last Signal — cover</span></button>
+          </div>
+          <div class="work-empty" id="workEmpty">No pieces in this category yet.</div>
+        </div>
+
+        <!-- ABOUT -->
+        <div class="sec" id="about">
+          <h2>About Tommy</h2>
+          <p class="bio">Professional cyberpunk &amp; sci-fi illustrator with <b>8+ years</b> across the film, game, and editorial industries. I've worked with clients from 40+ countries, elevating projects through atmospheric, story-driven design — concept art, key visuals, book covers, and album artwork with vivid color and a cinematic mood.</p>
+          <div class="skills">
+            <span class="skill">Concept art</span><span class="skill">Key visuals</span>
+            <span class="skill">Character design</span><span class="skill">Cover art</span>
+            <span class="skill">Matte painting</span><span class="skill">Photoshop</span><span class="skill">Procreate</span>
+          </div>
+          <div class="facts">
+            <div class="fact"><span>From</span><b>France</b></div>
+            <div class="fact"><span>Member since</span><b>April 2020</b></div>
+            <div class="fact"><span>Avg. response</span><b>1 hour</b></div>
+            <div class="fact"><span>Languages</span><b>English, French</b></div>
+          </div>
+        </div>
+
+        <!-- SERVICES -->
+        <div class="sec" id="services">
+          <h2>Services <a href="index.html">View packages</a></h2>
+          <div class="svc">
+            <a class="gig" href="index.html"><img src="design-system/assets/Gigs/image.png" alt="">
+              <div class="gi"><div class="gt">I will create a cyberpunk or sci-fi illustration</div>
+              <div class="gm"><span class="star">★ 4.9</span> (612)</div><div class="gp">From <b>$35</b></div></div></a>
+            <a class="gig" href="index.html"><img src="design-system/assets/Gigs/image1.png" alt="">
+              <div class="gi"><div class="gt">I will design a sci-fi book or album cover</div>
+              <div class="gm"><span class="star">★ 5.0</span> (188)</div><div class="gp">From <b>$85</b></div></div></a>
+            <a class="gig" href="index.html"><img src="design-system/assets/Gigs/image3.png" alt="">
+              <div class="gi"><div class="gt">I will create cinematic game key art &amp; concepts</div>
+              <div class="gm"><span class="star">★ 4.9</span> (211)</div><div class="gp">From <b>$150</b></div></div></a>
+          </div>
+        </div>
+
+        <!-- REVIEWS -->
+        <div class="sec" id="reviews">
+          <h2>Reviews</h2>
+          <div class="rev-top">
+            <div class="rev-score"><b>4.9</b><span>★★★★★<br/>612 reviews</span></div>
+            <div class="bars">
+              <div class="barrow"><span class="t">5★</span><span class="track"><i style="width:94%"></i></span></div>
+              <div class="barrow"><span class="t">4★</span><span class="track"><i style="width:5%"></i></span></div>
+              <div class="barrow"><span class="t">3★</span><span class="track"><i style="width:1%"></i></span></div>
+              <div class="barrow"><span class="t">2★</span><span class="track"><i style="width:0%"></i></span></div>
+              <div class="barrow"><span class="t">1★</span><span class="track"><i style="width:0%"></i></span></div>
+            </div>
+          </div>
+
+          <div class="subscores">
+            <div class="subrow">Communication <b><svg viewBox="0 0 24 24" fill="#222325"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>5.0</b></div>
+            <div class="subrow">Recommend to a friend <b><svg viewBox="0 0 24 24" fill="#222325"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>4.9</b></div>
+            <div class="subrow">Service as described <b><svg viewBox="0 0 24 24" fill="#222325"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>4.9</b></div>
+          </div>
+
+          <div class="digest">
+            <div class="dh"><span class="ai-spark" aria-hidden="true">✦</span> What clients say — AI summary of 612 reviews</div>
+            <p class="dtext">Clients consistently praise Tommy's <b>speed</b> (replies within the hour), his <b>color and detail</b>, and <b>clear communication</b>. Larger or complex briefs go best when the scope is shared up front.</p>
+            <div class="dchips">
+              <span class="dchip"><b>Speed</b> · 1h replies</span>
+              <span class="dchip"><b>Color &amp; detail</b></span>
+              <span class="dchip"><b>Communication</b></span>
+              <span class="dchip">Tip: brief complex jobs early</span>
+            </div>
+          </div>
+
+          <div class="review">
+            <div class="rhead"><span class="ra">M</span>
+              <div><div class="rn">marcus_dev</div><div class="rc">🇺🇸 United States</div></div>
+              <span class="rd">2 days ago</span></div>
+            <div class="rstars">★★★★★</div>
+            <div class="rtext">Unreal turnaround and the cyberpunk mood was exactly what we pitched. Replied within the hour every time — the key visual is now our store hero.</div>
+            <div class="rmeta"><span class="price">$150–$300</span><span>Game key art</span></div>
+          </div>
+          <div class="review">
+            <div class="rhead"><span class="ra">A</span>
+              <div><div class="rn">aria.studio</div><div class="rc">🇬🇧 United Kingdom</div></div>
+              <span class="rd">1 week ago</span></div>
+            <div class="rstars">★★★★★</div>
+            <div class="rtext">Our book cover got double the pre-orders. Color and detail are on another level and the file was print-ready. Will commission again.</div>
+            <div class="rmeta"><span class="price">$85</span><span>Book cover</span></div>
+          </div>
+          <div class="review">
+            <div class="rhead"><span class="ra">K</span>
+              <div><div class="rn">kojima_fan</div><div class="rc">🇯🇵 Japan</div></div>
+              <span class="rd">3 weeks ago</span></div>
+            <div class="rstars">★★★★★</div>
+            <div class="rtext">Briefed a complex multi-character scene; Tommy asked the right questions early and nailed the atmosphere. Studio-level work for an indie budget.</div>
+            <div class="rmeta"><span class="price">$300+</span><span>Concept art</span></div>
+          </div>
+        </div>
+
+        <!-- BUYERS ALSO VIEWED -->
+        <div class="sec" id="related">
+          <h2>Buyers also viewed</h2>
+          <div class="rel">
+            <a class="relcard" href="#"><img src="design-system/assets/fl1@2x.jpg" alt="Lena Ortiz"><div class="rn">Lena Ortiz</div><div class="rt">Sci-fi Concept Artist</div><div class="rr">4.9 <span class="m">(431)</span></div><div class="rp">From <b>$45</b></div></a>
+            <a class="relcard" href="#"><img src="design-system/assets/fl2@2x.jpg" alt="Dario Kovač"><div class="rn">Dario Kovač</div><div class="rt">Character Illustrator</div><div class="rr">5.0 <span class="m">(298)</span></div><div class="rp">From <b>$60</b></div></a>
+            <a class="relcard" href="#"><img src="design-system/assets/fl3@2x.jpg" alt="Mira Sato"><div class="rn">Mira Sato</div><div class="rt">Cover &amp; Key Art</div><div class="rr">4.8 <span class="m">(512)</span></div><div class="rp">From <b>$70</b></div></a>
+            <a class="relcard" href="#"><img src="design-system/assets/fl4@2x.png" alt="Noah Friedman"><div class="rn">Noah Friedman</div><div class="rt">Cyberpunk Environments</div><div class="rr">4.9 <span class="m">(176)</span></div><div class="rp">From <b>$90</b></div></a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- STICKY CONTACT -->
+      <div class="cta">
+        <div class="who">
+          <img src="design-system/assets/up@2x.png" alt="Tommy" />
+          <div><div class="l1">Tommy Frank</div><div class="l2"><i></i>Online · replies in ~1h</div></div>
+        </div>
+        <button class="go" id="contactBtn">Contact me</button>
+      </div>
+
+      <!-- LIGHTBOX -->
+      <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Artwork preview">
+        <div class="lb-bar"><span class="cnt" id="lbCnt"></span><button class="x" id="lbClose" aria-label="Close">✕</button></div>
+        <div class="lb-stage">
+          <button class="lb-nav prev" id="lbPrev" aria-label="Previous">‹</button>
+          <img id="lbImg" src="" alt="" />
+          <button class="lb-nav next" id="lbNext" aria-label="Next">›</button>
+        </div>
+        <div class="lb-cap" id="lbCap"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="page-cap">Patterns: cover hero · trust stat-cards · AI fit-summary · tap-to-view gallery · review sub-scores + AI digest · related sellers — monochrome Penta.</div>
+
+  <script>
+    (function(){
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---- AI fit-summary (parity with desktop) ---- */
+      var answers={
+        bookcover:{v:"<b>Strong fit.</b> Tommy has 12 dark sci-fi <b>book covers</b> in his portfolio and reviews specifically praise cover work (\"double the pre-orders\", print-ready files). His atmospheric, cinematic mood is exactly this brief.",
+          why:["12 cover pieces","188 cover reviews","Print-ready"],rec:"Standard",price:"$85",src:"5 portfolio pieces + 188 cover reviews"},
+        game:{v:"<b>Great fit.</b> He ships <b>cinematic game key art</b> and concept design; recent clients say it became their \"store hero\" and praise 1-hour replies. Best for hero/key visuals.",
+          why:["Game-art gigs","211 reviews","Studio-level"],rec:"Premium",price:"$150",src:"game-art gig + 211 reviews"},
+        album:{v:"<b>Good fit.</b> <b>Album artwork</b> sits in his editorial/cover range — vivid color and bold composition. Quick turnaround suits release deadlines.",
+          why:["Cover & editorial range","Fast delivery (~3h)","Vivid color"],rec:"Standard",price:"$85",src:"cover portfolio + recent deliveries"},
+        character:{v:"<b>Strong fit.</b> <b>Character design</b> is a listed skill with multi-character scenes in his concept work; a recent review highlights a \"complex multi-character scene\" nailed on brief.",
+          why:["Character design skill","Concept-art reviews","Asks the right questions"],rec:"Premium",price:"$150",src:"concept-art portfolio + reviews"}
+      };
+      var keymap=[['book','bookcover'],['cover','bookcover'],['game','game'],['key art','game'],['album','album'],['music','album'],['character','character'],['portrait','character']];
+      var out=document.getElementById('aiOut');
+      function think(){ out.classList.add('show');
+        out.innerHTML='<div class="ai-think"><div class="tlabel"><span class="pulse"></span>Analyzing Tommy’s work &amp; reviews…</div><div class="ln w90"></div><div class="ln w70"></div><div class="ln w50"></div></div>'; }
+      function render(a){
+        var why=a.why.map(function(w){return '<span class="w"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>'+w+'</span>';}).join('');
+        out.innerHTML='<div class="ai-res"><p class="verdict">'+a.v+'</p><div class="ai-why">'+why+'</div>'+
+          '<div class="ai-rec"><div><div class="rl">Recommended package</div><div class="rp">'+a.rec+' — '+a.price+'</div></div><a href="index.html">Select '+a.rec+'</a></div>'+
+          '<div class="ai-src">✦ AI summary · based on '+a.src+' · <b>see the work</b></div></div>';
+      }
+      function run(a){ if(reduce){out.classList.add('show');render(a);return;} think(); setTimeout(function(){render(a);},720); }
+      document.getElementById('aiChips').addEventListener('click',function(e){ var b=e.target.closest('.ai-chip'); if(!b)return;
+        run(answers[b.dataset.k]); document.getElementById('aiInput').value=b.textContent.trim(); });
+      document.getElementById('aiGo').addEventListener('click',function(){
+        var q=(document.getElementById('aiInput').value||'').toLowerCase(), k='bookcover';
+        for(var i=0;i<keymap.length;i++){ if(q.indexOf(keymap[i][0])>-1){k=keymap[i][1];break;} } run(answers[k]); });
+
+      /* ---- tabs scroll-spy ---- */
+      var tabs=[].slice.call(document.querySelectorAll('.tab')), scroll=document.getElementById('scroll');
+      tabs.forEach(function(t){ t.addEventListener('click',function(){ var el=document.getElementById(t.dataset.go); if(el) scroll.scrollTo({top:el.offsetTop-58,behavior:'smooth'}); }); });
+      var ids=tabs.map(function(t){return t.dataset.go;});
+      scroll.addEventListener('scroll',function(){ var y=scroll.scrollTop+92,cur=ids[0];
+        ids.forEach(function(id){ var el=document.getElementById(id); if(el&&el.offsetTop<=y) cur=id; });
+        tabs.forEach(function(t){ t.classList.toggle('on',t.dataset.go===cur); }); },{passive:true});
+
+      /* ---- gallery filter ---- */
+      var gchips=document.getElementById('gchips'), gallery=document.getElementById('gallery'), wempty=document.getElementById('workEmpty');
+      gchips.addEventListener('click',function(e){ var c=e.target.closest('.chip'); if(!c)return;
+        [].forEach.call(gchips.children,function(x){x.classList.toggle('on',x===c);});
+        var f=c.dataset.f,shown=0;
+        [].forEach.call(gallery.querySelectorAll('.tile'),function(t){var ok=(f==='all'||t.dataset.f===f);t.style.display=ok?'':'none';if(ok)shown++;});
+        wempty.classList.toggle('show',shown===0); });
+
+      /* ---- lightbox ---- */
+      var items=[].slice.call(gallery.querySelectorAll('.tile')).map(function(t){
+        return {src:t.querySelector('img').src, tag:t.querySelector('.ttag').textContent, cap:t.querySelector('.cap').textContent}; });
+      var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap'), lbCnt=document.getElementById('lbCnt');
+      var idx=0;
+      function showLb(i){ idx=(i+items.length)%items.length; var it=items[idx];
+        lbImg.src=it.src; lbImg.alt=it.cap; lbCap.innerHTML='<b>'+it.cap+'</b><span>'+it.tag+'</span>'; lbCnt.textContent=(idx+1)+' / '+items.length; }
+      function openLb(i){ showLb(i); lb.classList.add('show'); }
+      function closeLb(){ lb.classList.remove('show'); }
+      gallery.addEventListener('click',function(e){ var t=e.target.closest('.tile'); if(!t)return; openLb(+t.dataset.i); });
+      document.getElementById('lbClose').addEventListener('click',closeLb);
+      document.getElementById('lbPrev').addEventListener('click',function(){showLb(idx-1);});
+      document.getElementById('lbNext').addEventListener('click',function(){showLb(idx+1);});
+      lb.addEventListener('click',function(e){ if(e.target===lb||e.target.classList.contains('lb-stage')) closeLb(); });
+
+      /* ---- contact + save ---- */
+      document.getElementById('contactBtn').addEventListener('click',function(){ var t=this.textContent; this.textContent='Opening chat…'; var s=this; setTimeout(function(){s.textContent=t;},1200); });
+      document.getElementById('saveBtn').addEventListener('click',function(){ this.classList.toggle('on'); this.setAttribute('aria-pressed',this.classList.contains('on')); });
+    })();
+  </script>
+  <!-- concept switcher (mobile showcase) -->
+  <style>
+    .page-cap{display:none!important;}
+    #swfab{position:fixed;z-index:99999;right:14px;bottom:88px;font-family:'Macan','Helvetica Neue',Arial,sans-serif;}
+    #swfab .sw-toggle{display:flex;align-items:center;gap:9px;height:44px;padding:0 15px;border:1px solid rgba(255,255,255,.16);border-radius:999px;cursor:pointer;
+      background:rgba(18,18,22,.86);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:13px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.32);}
+    #swfab .sw-toggle .d{width:9px;height:9px;border-radius:50%;}
+    #swfab .sw-toggle .ct{opacity:.55;font-weight:600;}
+    #swfab .sw-toggle svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .25s;}
+    #swfab.open .sw-toggle svg{transform:rotate(180deg);}
+    #swfab .sw-menu{position:absolute;right:0;bottom:54px;min-width:212px;background:rgba(16,16,20,.95);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+      border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:8px;box-shadow:0 22px 54px rgba(0,0,0,.5);
+      display:flex;flex-direction:column;gap:2px;opacity:0;transform:translateY(8px) scale(.98);pointer-events:none;transition:opacity .22s,transform .22s;transform-origin:bottom right;}
+    #swfab.open .sw-menu{opacity:1;transform:none;pointer-events:auto;}
+    #swfab .sw-menu .hd{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#85858f;padding:8px 10px 7px;}
+    #swfab .sw-menu a{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:10px;color:#e9e9ee;text-decoration:none;font-size:14px;font-weight:600;}
+    #swfab .sw-menu a .d{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+    #swfab .sw-menu a .meta{margin-left:auto;font-size:10.5px;color:#7e7e88;font-weight:600;letter-spacing:.04em;}
+    #swfab .sw-menu a:hover{background:rgba(255,255,255,.07);}
+    #swfab .sw-menu a.on{background:rgba(255,255,255,.13);color:#fff;}
+    #swfab .sw-menu a.on .meta{color:#bcbcc6;}
+    #swfab .sw-menu .sep{height:1px;background:rgba(255,255,255,.1);margin:6px 6px;}
+    #swfab .sw-menu a.all{color:#bdbdc6;}
+    #swfab .sw-menu a.all svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;}
+    #swfab.noir .sw-toggle{background:rgba(202,168,106,.18);border-color:rgba(202,168,106,.45);color:#f4e8d0;}
+    #swfab.noir .sw-menu{background:rgba(14,12,10,.96);border-color:rgba(202,168,106,.24);}
+    @media (prefers-reduced-motion: reduce){#swfab *{transition:none!important;}}
+  </style>
+  <div id="swfab" aria-label="Switch concept">
+    <button class="sw-toggle" id="swToggle" aria-haspopup="true" aria-expanded="false">
+      <span class="d" id="swDot"></span><span id="swName">Classic</span><span class="ct" id="swCt">1/3</span>
+      <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="sw-menu" role="menu">
+      <div class="hd">Mobile concepts</div>
+      <a href="classic.html"   data-k="classic"   role="menuitem"><span class="d" style="background:#2b2b30"></span>Classic<span class="meta">Penta</span></a>
+      <a href="immersive.html" data-k="immersive" role="menuitem"><span class="d" style="background:#2563eb"></span>Immersive<span class="meta">Penta</span></a>
+      <a href="noir.html"      data-k="noir"      role="menuitem"><span class="d" style="background:#caa86a"></span>Editorial Noir<span class="meta">Custom</span></a>
+      <div class="sep"></div>
+      <a href="index.html" class="all" role="menuitem"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>All concepts</a>
+    </div>
+  </div>
+  <script>(function(){
+    var info={classic:{n:'Classic',i:1,c:'#2b2b30'},immersive:{n:'Immersive',i:2,c:'#2563eb'},noir:{n:'Editorial Noir',i:3,c:'#caa86a'}};
+    var p=location.pathname, cur = p.indexOf('immersive')>-1?'immersive':(p.indexOf('noir')>-1?'noir':'classic');
+    var fab=document.getElementById('swfab'), tog=document.getElementById('swToggle'), d=info[cur];
+    document.getElementById('swDot').style.background=d.c;
+    document.getElementById('swName').textContent=d.n;
+    document.getElementById('swCt').textContent=d.i+'/3';
+    if(cur==='noir') fab.classList.add('noir');
+    [].forEach.call(fab.querySelectorAll('.sw-menu a[data-k]'),function(a){ if(a.dataset.k===cur) a.classList.add('on'); });
+    tog.addEventListener('click',function(e){ e.stopPropagation(); var o=fab.classList.toggle('open'); tog.setAttribute('aria-expanded',o); });
+    document.addEventListener('click',function(e){ if(!fab.contains(e.target)) fab.classList.remove('open'); });
+  })();</script>
+</body>
+</html>
